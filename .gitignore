@@ -36,3 +36,23 @@ releases/
 
 # Forge coordination lock (a live timestamp, never source).
 .forge-lock
+
+# --- user-data guard (Volmarr ecosystem law, 2026-11-26: user data is never committed) ---
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+credentials.*
+*secret*
+*.token
+intake.token
+.vault_key
+vault.json.enc
+vault_meta.json
+.kista/
+chat-logs/
+chat_logs/
+transcripts/
+sessions/
+saves/
