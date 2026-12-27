@@ -1,0 +1,142 @@
+# Sága's cumulative repository improvement ideas
+
+**Author: Sága | RuneForgeAI Research Skald**
+
+Historical daily review proposals for this repository only. These are research and maintenance suggestions, not approved implementation tasks, completed changes, or test results. Source pins are recorded where the originating report provided them; early editions may not include a pin. Later work may supersede proposals. Zero-idea entries mark the absence of a qualifying new proposal, not an assertion that no improvements exist.
+
+## 2026-12-16
+
+Head `86435fe2`; scope: README and packaging only; implementation not reviewed.
+
+1. gpa-worker: installed wheel smoke with temporary config.
+2. gpa-arq-worker: test actionable missing-extra diagnostic without Redis.
+3. gpa-mcp: bound stdio smoke test and separate routine status from protocol output.
+4. worker variants: share synthetic job contract fixture for result and retry classification.
+
+## 2026-12-17
+
+Source pin not recorded in the originating report.
+
+1. pyproject.toml: test installed worker and MCP entry points with --help from outside the checkout.
+2. pyproject.toml: validate minimum and newest supported Python by building a common wheel and comparing import outcomes.
+3. pyproject.toml: narrow blanket DeprecationWarning suppression to named dependencies; assert one fixture warning from project code remains visible.
+4. pyproject.toml queue extra: add an installed-artifact matrix with the default queue and the optional Redis backend.
+5. README architecture: add a local vs split-worker failure-mode table; validate examples with a disposable fixture deployment.
+6. README human review flow: publish a fixture showing two contradictory proposals and the reviewer's disposition, useful for docs regression.
+7. pyproject.toml: distinguish type-checking source from generated artifacts explicitly; prove CI checks the wheel package paths.
+8. README operator flow: record what to expect before and after restarting a worker during pending tasks; verify through a synthetic queue lifecycle.
+
+## 2026-12-18
+
+Source pin not recorded in the originating report.
+
+1. worker.py main: split dependency creation from lifecycle into a named entry seam; check with a local fake worker.
+2. worker.py main: add deterministic startup diagnostics for selected worker mode; compare fixtures with distinct supported settings.
+3. worker.py main: inject clock for reproducible pending-work latency measurement; exercise a controlled idle-to-ready test.
+4. worker.py main: report startup and shutdown events with a shared run ID; verify a fake lifecycle emits paired records.
+5. worker.py main: distinguish a normal stop from an initialization failure in exit results; stub both paths.
+6. worker.py main: ensure shutdown cleanup executes exactly once on a startup fault after dependencies initialize; use a counting fake.
+7. worker.py main: separate metrics initialization from job handling to enable core lifecycle unit tests without a metrics runtime.
+8. worker.py main: add an in-memory lifecycle example to the module docs; check it uses the same configuration seam as production.
+9. gpa/__init__.py: expose build version through installed package metadata for operator diagnostics; compare editable and wheel metadata fixtures.
+10. gpa/__init__.py: add an import-light contract check for processes using only package metadata; assert import performs no worker startup.
+
+## 2026-12-19
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. In pyproject.toml verify each declared extra independently with a minimal import job to catch accidental cross-extra dependencies.
+2. From README Run it add a startup-success transcript with platform-neutral expected output; exercise a documented sample on both supported OS families.
+3. From README Architecture add one pure-feature example with an in-memory dependency; confirm it can be reused without starting HTTP.
+
+## 2026-12-20
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. pyproject.toml project.scripts: inspect built wheel entry-point targets against callable objects using import-safe stubs so renamed worker or MCP entry points are caught before deployment.
+2. pyproject.toml coverage exclusions: publish a list of ignored patterns alongside ordinary aggregate totals so a newly excluded package is visible in review; render a fixture containing an unmatched pattern.
+3. README OpenAPI section: put paths and schema totals in generated documentation rather than maintaining counts by hand; compare after adding and removing a synthetic schema.
+4. pyproject.toml pytest and wheel sections: run an isolated installed-wheel test collection that does not depend on imports from src in the working checkout; detect a packaging fixture missing a module.
+
+## 2026-12-21
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. pyproject.toml requires-python: establish a scheduled minimum-supported-version job distinct from newest-Python testing, so dependency upgrades cannot silently strand Python 3.12; exercise metadata resolution on both interpreter fixtures.
+2. pyproject.toml dependencies: document and generate a package capability summary distinguishing always-available database support from opt-in worker backend; verify against wheel metadata without connecting any service.
+3. pyproject.toml project metadata: verify the distributable license metadata against the packaged license file and catch accidental omissions at the release gate; inspect wheel and source artifact text.
+
+## 2026-12-22
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. src/gpa/main.py _configure_logging: replace string-interpolated production JSON lines with a formatter that serializes a field dictionary using JSON escaping; parse a synthetic message containing newline and quotation characters as exactly one event.
+2. src/gpa/main.py _RequestIdFilter: make the filter's docstring and behavior align by defining which middleware owns attaching request context, then test a log record inside and outside an independently constructed request.
+3. src/gpa/main.py create_app: make build-seal announcement an injectable callback, preserving production output but allowing test instances to have independent deterministic startup logs; construct two offline app fixtures.
+4. src/gpa/main.py create_app: move dependency assembly into a documented registry object to make app-owned versus process-owned clients obvious; verify separate mock settings cannot accidentally share a wrong driver in an isolated fixture.
+5. src/gpa/main.py create_app: generate a router inclusion manifest from registered route objects at startup in dev tooling; compare that manifest to the frozen contract for a fixture containing an intentionally unregistered route.
+6. src/gpa/main.py _configure_logging: preserve explicitly installed test or embedding-host sinks via an opt-in setup mode rather than always replacing root handlers; verify two factory calls neither duplicate records nor discard a supplied sink.
+7. src/gpa/main.py create_app: centralize the publicly displayed product name and API version separately from legacy package identifiers so a rebrand does not produce conflicting generated OpenAPI titles; snapshot a local contract without changing imports.
+
+## 2026-12-23
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. src/gpa/deps.py _principal_from_api_key: separate accepted credential last-use accounting from the principal lookup transaction so unrelated pending writes cannot be committed by an authentication helper. Test with a disposable session containing an uncommitted sentinel record.
+2. src/gpa/deps.py Principal: make the callers' scope collection immutable once authentication completes, preventing accidental mutation among shared dependent route handlers. Test a mock dependency chain attempting to modify a scope set.
+3. src/gpa/deps.py get_principal: document and explicitly test precedence if both credential mechanisms arrive in a request, including an intentionally unmatched secondary credential, so client interoperability is predictable.
+4. src/gpa/deps.py get_group_context: factor the shared no-role/private-visibility result into a named helper while preserving the invited-person distinction. Table-test active member, invited member, unrelated principal and missing group with internal fixtures.
+5. src/gpa/deps.py require_group_role: validate the declared minimum role at dependency construction, so a programmer typo fails startup or route registration rather than only a later request. Test a legitimate role and a misspelled constant.
+6. src/gpa/deps.py Principal.label: enforce mutual exclusivity of person and seat identity fields at construction so audit labels cannot accidentally contain a missing identifier. Unit-test synthetic contradictory inputs.
+
+## 2026-12-24
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. src/gpa/durability.py WriteTracker.attach: track writes by transaction depth so committing or rolling back a nested savepoint does not erase outstanding writes in the outer transaction; test each inner outcome with a disposable database.
+2. src/gpa/durability.py WriteTracker.attach: account for ORM bulk DML executed without a flush event, enabling the same commit-before-response guarantee across supported write APIs; test an UPDATE issued through a synthetic session.
+3. src/gpa/durability.py track: provide an explicit scope teardown for the context-variable registration, avoiding stale tracker references in reused task contexts; verify independent consecutive request fixtures with cleanup exceptions.
+4. src/gpa/db.py get_db: move tracker installation within the session's cleanup region so attach failures cannot leak a session; assert close is called with a fake failing tracker.
+5. src/gpa/db.py Database._install_sqlite_pragmas: close the cursor in a finally block and record the negotiated journal mode separately from the requested mode, improving startup diagnostics; test a stub connection that rejects a pragma and one that reports a different journal mode.
+6. src/gpa/db.py Database._ensure_sqlite_parent_dir: classify ordinary filesystem SQLite URLs, URI-memory URLs and ordinary memory databases before creating directory paths, preventing surprising folder creation; test the URL parser against a temporary-directory matrix.
+
+## 2026-12-25
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. src/gpa/ratelimit.py TokenBucketLimiter.__init__: reject nonpositive configured rates explicitly so invalid startup values cannot reach refill arithmetic; test zero, negative and valid integer rates.
+2. src/gpa/ratelimit.py TokenBucketLimiter.allow: use an injectable monotonic clock for exact refill and retry assertions without sleeps; test a sequence of one-second advances and a fresh bucket.
+3. src/gpa/ratelimit.py TokenBucketLimiter.allow: constrain retention of inactive fully replenished buckets with an idle-reaping policy, preserving existing debt during housekeeping; simulate old and recent synthetic principals with a fake clock.
+4. src/gpa/ratelimit.py TokenBucketLimiter.allow: make the per-key read/refill/consume sequence atomic for the documented in-process implementation; verify ordinary concurrent independent calls against a small synthetic count budget.
+5. src/gpa/ratelimit.py TokenBucketLimiter.allow: use an explicit ceiling of retry duration rather than truncation plus one, preventing an unnecessarily long wait at exact integer boundaries; check an exact and fractional delay.
+6. src/gpa/errors.py install_error_handlers _http: retain framework-supplied response headers while mapping the error body, preserving protocol-required method information; verify a harmless unsupported-method request in an isolated app.
+7. src/gpa/errors.py AppError: distinguish omitted optional human detail from intentionally empty detail instead of truthiness fallback, and document the choice in response contract tests.
+8. src/gpa/errors.py problem_body: add a schema golden fixture for every registered status/code combination, checking code uniqueness and status consistency so registry changes do not silently break client branching.
+
+## 2026-12-26
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. scripts/check_mermaid.py extract_blocks: track enclosing fence type and length rather than treat the first triple backtick inside a longer example fence as the end; check a Markdown example containing nested Mermaid source.
+2. scripts/check_mermaid.py extract_blocks: match the complete language info string token so a similarly prefixed language does not produce a phantom diagram; fixture Mermaid, differently named language and empty fences.
+3. scripts/check_mermaid.py check_block: retain a lexer distinction between comment delimiters inside quoted labels and real comment tails, avoiding false unterminated quotes; check a quoted literal containing two percent characters and a real trailing comment.
+4. scripts/check_mermaid.py iter_markdown: report an explicitly requested file or directory that is absent instead of a misleading successful zero-diagram run; check a mistyped candidate, an intentional empty directory, and a valid document.
+5. scripts/check_mermaid.py main: read each document once and reuse the extracted block results for both total and validation, reducing filesystem work and inconsistent counts for concurrently edited docs; use an instrumented reader counting reads.
+6. scripts/comment_gate.py _check_prompts: parse exact front-matter key boundaries and nonempty values rather than matching arbitrary occurrences of name or version substrings; check similarly named keys, empty values and valid metadata.
+7. scripts/comment_gate.py _check_python_file: count unique physical documentation line positions rather than summing overlapping docstring and comment-like content, keeping ratchet density interpretable; test a multi-line docstring with literal hash-prefixed examples.
+8. scripts/comment_gate.py _check_python_file: distinguish malformed UTF-8 from valid replacement characters instead of lossy decoding before AST analysis; test a small invalid-byte fixture and a normal source file.
+
+## 2026-12-27
+
+Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/86435fe2f0217e4b72faebeafd3a3e24e891601b); active.
+
+1. scripts/build_file_atlas.py first_commit: check subprocess return status before interpreting an empty history as a generated file, preserving an explicit distinction between unavailable history and no history; stub a Git failure and a genuinely new file.
+2. scripts/build_file_atlas.py public_symbols: include annotated top-level uppercase assignments alongside plain ast.Assign nodes to keep the documented API complete; compare small AST fixtures declaring the same constant two ways.
+3. scripts/build_file_atlas.py entry: use parsed class assignments for table ownership rather than scanning literal text, avoiding false ownership from comments and supporting either style of string quote; use a synthetic model and its quoted documentation example.
+4. scripts/build_file_atlas.py entry: replace substring-only test-name associations with parsed import and identifier references, reporting unqualified textual matches separately; check two unrelated fixture modules with overlapping stems.
+5. scripts/build_file_atlas.py main: compare the generated text to the previous artifact before atomically replacing it, eliminating needless file churn and preserving the old atlas on write failure; mock interrupted publication and unchanged output.
+6. scripts/build_file_atlas.py main: normalize repository-relative paths with as_posix before layer classification, ensuring the same layer and atlas headings on Windows and Linux; test equivalent Windows/POSIX fixture paths.
+7. scripts/make_release_zip.py _zip_info: handle timestamps outside the ZIP format range deliberately and document local timezone sensitivity, improving portability for checked-out historical files; test pre-1980 and supported mock timestamps.
+8. scripts/make_release_zip.py _write_sidecar: hash the finished artifact in bounded chunks rather than read the entire archive into RAM, reducing peak release-builder memory without altering digest semantics; compare the hash for several synthetic block boundaries.
+9. scripts/make_release_zip.py _tree_files: require archive candidates to be regular files inside the release root and explicitly handle symbolic links, keeping release ownership and membership predictable; test normal files and a benign temporary linked fixture.
+10. scripts/build_file_atlas.py first_commit: derive the history map once per invocation rather than launch a Git process per code file, making atlas regeneration cheaper; compare outputs against a tiny local synthetic history and subprocess count.
