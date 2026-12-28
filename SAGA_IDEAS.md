@@ -140,3 +140,19 @@ Default branch `main` at [`86435fe2f021`](https://github.com/hrabanazviking/Rune
 8. scripts/make_release_zip.py _write_sidecar: hash the finished artifact in bounded chunks rather than read the entire archive into RAM, reducing peak release-builder memory without altering digest semantics; compare the hash for several synthetic block boundaries.
 9. scripts/make_release_zip.py _tree_files: require archive candidates to be regular files inside the release root and explicitly handle symbolic links, keeping release ownership and membership predictable; test normal files and a benign temporary linked fixture.
 10. scripts/build_file_atlas.py first_commit: derive the history map once per invocation rather than launch a Git process per code file, making atlas regeneration cheaper; compare outputs against a tiny local synthetic history and subprocess count.
+
+## 2026-12-28
+
+Default branch `main` at [`14434196f45d`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/14434196f45d7ee24f176e00da48865fc38bc632); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source modules and cumulative ideas reviewed statically..
+
+1. src/gpa/services/attendance.py mark_attendance: recover the existing row after a concurrent unique-pair insertion rather than returning a database error from an otherwise idempotent operation; fixture two isolated sessions marking one fictional member simultaneously, exactly one record and audit event.
+2. src/gpa/services/attendance.py attendance_summary: batch group counts for selected event IDs instead of one count query per event, retaining zero-count events and aggregate-only privacy; compare query count and results across three fictional events.
+3. src/gpa/services/budget.py event_budget: separate historical payer label from stable member ID in aggregation so a member rename does not split their paid total; test two fictional labels for one ID plus distinct guest labels; review intended guest grouping.
+4. src/gpa/services/budget.py add_cost_line: explicitly diagnose out-of-range cents before database flush using the actual column/backend bounds, without changing allowed refund semantics; exercise integer limits, bool, and valid negative/positive amounts.
+5. src/gpa/services/availability.py ranked_availability: eagerly fetch all marks for selected slot IDs and member display records in groups, avoiding repeated per-slot/person queries; verify equal ranking and bounded query count on synthetic slots.
+6. src/gpa/services/availability.py mark_slot: make re-marking robust to concurrent inserts using the existing unique constraint, preserving exactly one mark and accurate resulting audit; test two concurrent disposable session operations.
+7. src/gpa/services/calendar_views.py _decode_cursor: after decoding JSON, require an actual three-element list of string fields instead of accepting any unpackable object then coercing its members; test three-key object, numeric list, malformed token and valid encoded agenda cursor.
+
+Limitations: Proposal only; no tests executed or code changes. No padding; historical overlap checks applied.
