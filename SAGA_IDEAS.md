@@ -156,3 +156,21 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source
 7. src/gpa/services/calendar_views.py _decode_cursor: after decoding JSON, require an actual three-element list of string fields instead of accepting any unpackable object then coercing its members; test three-key object, numeric list, malformed token and valid encoded agenda cursor.
 
 Limitations: Proposal only; no tests executed or code changes. No padding; historical overlap checks applied.
+
+## 2026-12-29
+
+Default branch `main` at [`c65c39f319a0`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/c65c39f319a0ce23dd89da46bb64150aa3f5754e); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: src/gpa/services/calendar_views.py and budget/availability.
+
+1. src/gpa/services/calendar_views.py expand_group: fetch recurrence records for selected visible events in a single batch, preserving subgroup checks before expansion; compare output and query count on five mock events.
+2. src/gpa/services/calendar_views.py agenda: normalize decoded cursor timestamps into typed UTC/local comparison values rather than compare raw ISO spelling; test valid equal timestamps with differing fractional precision and a forged malformed cursor.
+3. src/gpa/services/calendar_views.py month_grid: ensure grouping uses the documented home-zone date rather than an occurrence's event-zone wall date if these differ; test a fictional event across midnight in two named zones.
+4. src/gpa/services/calendar_views.py flyer_view call sites: memoize flyer metadata per event within one projection request, reducing repeated reads across recurrence instances; test repeated event occurrences and exact per-event output.
+5. src/gpa/services/calendar_views.py tonight: accept an offset-aware now_utc without replacing its timezone blindly, normalize to UTC first; compare two representations of the same instant.
+6. src/gpa/services/calendar_views.py _haversine_km: clamp rounding residue in the intermediate a to [0,1] before square root/arcsine, preserving valid antipodal calculations; verify antipodal and near-identical finite coordinate fixtures.
+7. src/gpa/services/calendar_views.py month_grid: validate year/month and timezone at service boundary with typed error rather than raw calendar exceptions; exercise invalid month and legitimate leap-year February.
+8. src/gpa/services/calendar_views.py conflicts: precompute host/place/resource keys and use sweep-line overlap candidates instead of revisiting all pairs for overlap-only flags, retaining separate host travel comparisons; compare exact flags with the current algorithm on synthetic windows with touching and overlapping intervals.
+9. src/gpa/services/budget.py event_budget: build line and summary queries in one consistent read snapshot, preventing a concurrent cost insertion from appearing only in the totals; check with two disposable DB sessions and synchronized insertion.
+
+Limitations: Static proposal-only; no execution or changes. Limited to inspected source and compared cumulative ledger; no padding.
