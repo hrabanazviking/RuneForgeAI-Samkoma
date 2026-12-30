@@ -174,3 +174,42 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: src/gpa/servi
 9. src/gpa/services/budget.py event_budget: build line and summary queries in one consistent read snapshot, preventing a concurrent cost insertion from appearing only in the totals; check with two disposable DB sessions and synchronized insertion.
 
 Limitations: Static proposal-only; no execution or changes. Limited to inspected source and compared cumulative ledger; no padding.
+
+
+## 2026-12-30
+
+Default branch `main` at [`22ec9b9009e7`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/22ec9b9009e71b8b2250791cf433a985a523e3c3); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source sampling at verified default commit: src/gpa/services/availability.py, src/gpa/services/polls.py, src/gpa/services/checklists.py, src/gpa/services/shifts.py. Cumulative SAGA_IDEAS.md read and compared, including prior dated sections. No execution or exhaustive audit.
+
+1. **src/gpa/services/availability.py propose_slot** — Reject mixed aware/naive timestamps explicitly before comparing end and start
+   - Payoff: Clear input error instead of comparison exception
+   - Check: Offset-aware and mixed-awareness fixture
+2. **src/gpa/services/polls.py poll_results** — Aggregate vote counts with GROUP BY instead of materializing all votes
+   - Payoff: Bound memory for long polls
+   - Check: Compare zero/tied/nonzero counts against current output
+3. **src/gpa/services/polls.py apply_winner** — Persist event application and applied_event_id in one unit of work; use durable idempotency key for new event
+   - Payoff: Retry cannot mint a duplicate after interrupted write
+   - Check: Inject failure between event creation and acknowledgement
+4. **src/gpa/services/polls.py apply_winner** — Require a frozen tally or explicitly preview an open poll rather than apply a moving winner
+   - Payoff: Avoid organizer unknowingly applying stale outcome
+   - Check: Concurrent final vote fixture
+5. **src/gpa/services/checklists.py add_role_slots** — Use typed positive bounded slot-count validation before allocating rows
+   - Payoff: Avoid accidental very large allocation
+   - Check: Boundary and boolean input fixture
+6. **src/gpa/services/checklists.py claim_slot** — Compare stable actor identities for seat users whose user_id is null
+   - Payoff: Avoid treating distinct seats as same claimant
+   - Check: Two seat labels with no user ID
+7. **src/gpa/services/checklists.py merged_supplies** — Batch retrieve checklist rows for all events instead of per-event queries
+   - Payoff: Bound query count
+   - Check: Fixture with 50 events, identical ordering and totals
+8. **src/gpa/services/shifts.py gap_report** — Batch retrieve role slots for eligible event IDs
+   - Payoff: Avoid N+1 queries while preserving first-opened role ordering
+   - Check: Compare statement count and output on 20 events
+9. **src/gpa/services/shifts.py gap_report** — Retain timestamp offset when deriving day of week, only attach UTC to naive stored timestamps
+   - Payoff: Correct day at timezone boundaries
+   - Check: Same instant with differing offsets
+10. **src/gpa/services/shifts.py _needs_phrase** — Return explicit structured count and avoid mechanically appending s for irregular nouns
+   - Payoff: Readable summaries for arbitrary role names
+   - Check: One role, plural irregular and multiword cases
+
