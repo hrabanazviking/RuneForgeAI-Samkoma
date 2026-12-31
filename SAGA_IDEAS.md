@@ -213,3 +213,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source
    - Payoff: Readable summaries for arbitrary role names
    - Check: One role, plural irregular and multiword cases
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`dfd9844b64d2`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/dfd9844b64d2d1392b1b415f3e7bd92fe908ea96); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/gpa/services/reminders.py rules_for** — Deduplicate identical normalized rule labels and preserve original order.
+   - Payoff: Avoid duplicate reminders from repeated settings.
+   - Check: Set two identical day-before entries and one morning entry; verify one per distinct rule.
+2. **src/gpa/services/reminders.py rules_for** — Reject bool-valued days rather than Python int subclass coercion.
+   - Payoff: Makes configuration validation accurately reflect whole days.
+   - Check: Compare true, false, integer 1 and 365, and out-of-range values.
+3. **src/gpa/services/reminders.py rules_for** — Expose fallback reason in settings preview rather than silently interpreting malformed or empty rules as defaults.
+   - Payoff: Helps organizer understand effective schedule before publication.
+   - Check: Preview malformed JSON, empty set and explicit valid defaults.
+4. **src/gpa/services/reminders.py facts_preserved** — Keep title and changes in a deterministic template section; permit AI elaboration in separate structured prose.
+   - Payoff: Preserves factual event changes even when optional wording diverges.
+   - Check: Stub draft omitting title/change and verify template facts remain unchanged.
+5. **src/gpa/services/reminders.py _format_start** — Inject a locale-independent display formatter or group locale setting rather than relying on process-dependent strftime names.
+   - Payoff: Predictable user-facing time across hosts.
+   - Check: Compare fixture expected weekday/month strings under two explicitly selected locale adapters.
+6. **src/gpa/services/reminders.py _reminder_moment** — Centralize handling of naive persisted UTC and already offset-aware event starts instead of blindly assigning UTC.
+   - Payoff: Prevents future storage-adapter migration from shifting send times.
+   - Check: Feed equivalent UTC and offset-aware instants and compare on DST-adjacent dates.
+7. **src/gpa/services/reminders.py schedule_reminders** — Validate published state and usable future rule moments before invoking optional AI wording.
+   - Payoff: Avoids unnecessary model call for past-only schedules.
+   - Check: Mock all reminder times past and ensure zero model calls, then compare one pending rule.
+8. **src/gpa/services/events.py clone_event** — Add an explicit date-required review marker to the draft if copied original dates are retained.
+   - Payoff: Makes it harder to mistake cloned historical schedule for a new confirmed schedule.
+   - Check: Clone a past event and verify draft carries date review status until changed.
+9. **src/gpa/services/events.py generate_event_image** — Validate returned image and normalized image format before publishing the stored binary asset.
+   - Payoff: Avoids orphan storage on ordinary invalid provider output and inconsistent extension.
+   - Check: Stub non-image bytes and valid JPEG/PNG; verify storage effects only after validation.
+10. **src/gpa/services/events.py generate_event_image** — Use event-local date for the generated prompt instead of UTC calendar date.
+   - Payoff: Matches organizer's calendar at day boundaries.
+   - Check: Construct event whose local date differs from UTC and inspect prompt through an inert generator stub.
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
