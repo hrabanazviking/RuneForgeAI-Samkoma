@@ -253,3 +253,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Construct event whose local date differs from UTC and inspect prompt through an inert generator stub.
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`3ec1eb6eb9cb`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/3ec1eb6eb9cbb4d37b448efe7938e8a48ba6beb6); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/gpa/services/budget.py event_budget** — Deterministic balance tie breaker: Sort equal amount and display label by stable payer ID with documented missing-ID handling.
+   - Payoff: Repeatable summary order.
+   - Check: Two invented member IDs sharing label and amount..
+2. **src/gpa/services/availability.py propose_slot** — Slot label overflow feedback: Report when input label exceeds established 240-character cap instead of silently trimming its meaning.
+   - Payoff: Better meeting planning feedback.
+   - Check: Boundary-length labels and whitespace..
+3. **src/gpa/services/availability.py ranked_availability** — Include explicit count of unmarked members: Compute eligible members without a mark separately from negative marks, without private calendar access.
+   - Payoff: Avoid treating silence as inability.
+   - Check: Fixture group with two marked and one unmarked member..
+4. **src/gpa/services/budget.py add_cost_line** — Normalize payer display text: Trim whitespace-only payer labels before selecting the caller-default behavior.
+   - Payoff: Avoid meaningless guest labels.
+   - Check: Blank, space-only and explicit fictional guest labels..
+5. **src/gpa/services/attendance.py attendance_summary** — Label empty mean: Represent no considered events explicitly as insufficient sample instead of inferring real zero attendance from zero mean.
+   - Payoff: Avoid misleading planning aggregate.
+   - Check: Empty and one zero-headcount event..
+6. **src/gpa/services/attendance.py attendance_summary** — Validate sample bound: Require positive integer recent with a documented maximum before querying.
+   - Payoff: Keeps planning read costs bounded.
+   - Check: Synthetic zero, negative and valid recent parameter..
+7. **src/gpa/services/calendar_views.py conflicts** — Add interval sweep for overlap-only checks: Group candidate intervals by relevant resource/host/place then compare with bounded sweep rather than every pair; keep travel checks separate.
+   - Payoff: Reduce wasted comparisons on large windows.
+   - Check: Compare exact conflict-set parity on 100 synthetic events..
+8. **src/gpa/services/calendar_views.py conflicts** — Record normalized conflict identity: Represent paired occurrence and conflict kind in stable canonical identifier irrespective of enumeration order.
+   - Payoff: Simpler deduplication of warnings across repeated calendar reads.
+   - Check: Reverse fixture pair order; compare IDs..
+9. **src/gpa/services/attendance.py unmark_attendance** — Offer explicit no-change correction receipt: Distinguish already absent from failed mutation in an opt-in idempotent correction interface.
+   - Payoff: Retry-safe ordinary correction workflow.
+   - Check: Two corrections on same toy mark, second indicates no change..
+10. **src/gpa/services/calendar_views.py conflicts** — Return overlap extent: Attach start and end of actual intersection to overlap flags so organizers can judge its length.
+   - Payoff: More actionable scheduling notes.
+   - Check: Two overlapping and adjacent fixture events..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
