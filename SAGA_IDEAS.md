@@ -293,3 +293,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Two overlapping and adjacent fixture events..
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-02
+
+Default branch `main` at [`4ddb27b64872`](https://github.com/hrabanazviking/RuneForgeAI-Samkoma/tree/4ddb27b648725900790daed10a8c85584a9b816d); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/gpa/services/checklists.py _normalise_label** — Normalization equivalence golden cases: Define case/space handling for merged supply grouping and lock it with test pairs
+   - Payoff: Consistent supply consolidation
+   - Check: Two differently capitalized fictional supplies
+2. **src/gpa/services/checklists.py merged_supplies** — Contribution breakdown: Expose optional per-event quantities alongside aggregate supply count
+   - Payoff: Organizers can trace totals
+   - Check: Two events contributing portions of same supply
+3. **src/gpa/services/shifts.py _group_of** — Exact group counters: Check total, claimed and missing partition invariants on grouped roles
+   - Payoff: Reliable staffing summaries
+   - Check: Mixed two-role slots with one open
+4. **src/gpa/services/shifts.py shift_groups** — Stable tie handling: Add explicit secondary ID ordering where timestamps tie
+   - Payoff: Consistent repeated displays
+   - Check: Same-time fictional role-slot groups
+5. **src/gpa/services/shifts.py gap_report** — Empty reason states: Distinguish no matching events from matching events fully staffed
+   - Payoff: Avoid misleading empty report
+   - Check: Empty and fully staffed synthetic schedules
+6. **src/gpa/services/reminders.py rule_label** — Human-readable plural consistency: Test singular and plural day labels alongside same-day cases
+   - Payoff: Readable reminder controls
+   - Check: Table of fictional rule settings
+7. **src/gpa/services/reminders.py _bring_items** — Deterministic checklist preview: Retain documented checklist order and show duplicated requested supplies distinctly from deduped summary
+   - Payoff: Organizer can verify reminder text
+   - Check: Mock repeated supply names
+8. **src/gpa/services/reminders.py _changes_since** — Window boundary test: Use injectable reference time and verify adjacent old/new revisions
+   - Payoff: Reliable recent-change section
+   - Check: Fixed clock and two fixture edits
+9. **src/gpa/services/reminders.py template_body** — Missing-place fixture: Explicitly verify missing venue and optional notes do not produce contradictory placeholder copy
+   - Payoff: Clear reminder preview
+   - Check: Mock minimal facts dictionary
+10. **src/gpa/services/reminders.py schedule_reminders** — Identical timing receipt: Distinguish same scheduled instant with different rule labels and document whether these are combined
+   - Payoff: Avoid redundant notifications
+   - Check: Two synthetic rules with equal timestamp
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
